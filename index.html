@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Expense Tracker</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+  <main class="app-shell">
+    <section class="topbar">
+      <div>
+        <p class="eyebrow">BCA Minor Project</p>
+        <h1>Expense Tracker</h1>
+      </div>
+      <div class="month-switcher">
+        <label for="monthFilter">Month</label>
+        <input type="month" id="monthFilter">
+      </div>
+    </section>
+
+    <section class="summary-grid" aria-label="Monthly summary">
+      <article class="summary-card income">
+        <span>Total Income</span>
+        <strong id="incomeTotal">Rs. 0</strong>
+      </article>
+      <article class="summary-card expense">
+        <span>Total Expense</span>
+        <strong id="expenseTotal">Rs. 0</strong>
+      </article>
+      <article class="summary-card balance">
+        <span>Balance</span>
+        <strong id="balanceTotal">Rs. 0</strong>
+      </article>
+    </section>
+
+    <section class="content-grid">
+      <article class="panel form-panel">
+        <div class="panel-heading">
+          <h2>Add Transaction</h2>
+          <p>Track income and spending by month.</p>
+        </div>
+
+        <form id="transactionForm">
+          <div class="field-group type-toggle" role="radiogroup" aria-label="Transaction type">
+            <label>
+              <input type="radio" name="type" value="income" checked>
+              <span>Income</span>
+            </label>
+            <label>
+              <input type="radio" name="type" value="expense">
+              <span>Expense</span>
+            </label>
+          </div>
+
+          <label class="field">
+            <span>Title</span>
+            <input type="text" id="title" placeholder="Salary, groceries, rent..." required>
+          </label>
+
+          <label class="field">
+            <span>Amount</span>
+            <input type="number" id="amount" min="1" step="0.01" placeholder="0.00" required>
+          </label>
+
+          <label class="field">
+            <span>Category</span>
+            <select id="category" required></select>
+          </label>
+
+          <label class="field">
+            <span>Date</span>
+            <input type="date" id="date" required>
+          </label>
+
+          <button type="submit">Add Transaction</button>
+        </form>
+      </article>
+
+      <article class="panel chart-panel">
+        <div class="panel-heading">
+          <h2>Category-wise Tracking</h2>
+          <p>Expense distribution for selected month.</p>
+        </div>
+        <div class="chart-wrap">
+          <canvas id="categoryChart"></canvas>
+          <p id="emptyChartState">Add expenses to see the category graph.</p>
+        </div>
+      </article>
+    </section>
+
+    <section class="panel transactions-panel">
+      <div class="panel-heading list-heading">
+        <div>
+          <h2>Transactions</h2>
+          <p id="transactionCount">0 records this month</p>
+        </div>
+        <button class="ghost-button" id="clearAll" type="button">Clear All</button>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Date</th>
+              <th>Title</th>
+              <th>Category</th>
+              <th>Type</th>
+              <th class="amount-col">Amount</th>
+              <th></th>
+            </tr>
+          </thead>
+          <tbody id="transactionTable"></tbody>
+        </table>
+        <p class="empty-state" id="emptyTableState">No transactions for this month yet.</p>
+      </div>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
